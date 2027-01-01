@@ -5,7 +5,7 @@ import Data from "../data/data.json";
 import '../styles/global.css';
 
 const {
-  showButton = true
+  showButton = true, ThreeColumnGrid = true, FourColumnGrid = false,
 } = Astro.props;
 
 
@@ -13,9 +13,17 @@ const {
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/our-services-img/*.webp');
 ---
 
-  <div class="content">
+  <div class="content"     class:list={[
+                        'feature-card-item',
+                        {
+                            'grid-3': ThreeColumnGrid && !FourColumnGrid,
+                            'grid-4': FourColumnGrid,
+                        },
+        ]}>
     {Data.map((card) => 
-    <article class="card">
+    <article  
+    
+    class="card">
         <Image src={images[card.img_src]()} alt={card.img_alt} />
         <h4>{card.title}</h4>
         <p>{card.description}</p>
@@ -49,9 +57,15 @@ const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/our-ser
                     0 6px 10px -4px rgba(0, 0, 0, 0.06);
 }
 
-        	.content {
+        	.content.grid-3 {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
+          gap: 2em;
+        }
+
+          .content.grid-4 {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
           gap: 2em;
         }
 

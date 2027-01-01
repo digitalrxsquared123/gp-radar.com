@@ -1,0 +1,100 @@
+---
+
+import Card from "../components/Card.astro";
+
+import '../styles/global.css';
+
+---
+<section class="our-services">
+
+    <div class="our-services-top">
+
+        <div class="our-services-heading">
+
+            <p class="services_eyebrow">INDUSTRIES</p>
+            <h2 class="services_title">Industries We Serve</h2>
+            <p class="services-description">
+                Whether you're planning a renovation, facility upgrade, adaptive reuse project, expansion, or new construction, GPRS supports projects of every size.
+            </p>
+
+        </div>
+
+
+
+    </div>
+
+    <div class="our-services-cards">
+        <Card showButton={false}
+        ThreeColumnGrid = {false} FourColumnGrid = {true}        
+        />
+    </div>
+
+</section>
+
+<style>
+
+    body > section {
+        padding-top: 5em;
+    }
+
+@media screen and (max-width: 1200px) {
+
+    body > section {
+        padding-left: 2em;
+        padding-right: 2em;
+        padding-top: 2em;
+    }
+}
+
+    .our-services-top {
+        display: flex;
+        max-width: 1200px;
+        width: 100%;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .our-services-cards {
+        max-width: 1200px;
+        width: 100%;
+        margin-inline: auto;
+
+    }
+
+
+@media screen and (min-width: 768px) {
+
+    .our-services-top {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2em;
+    }
+
+}
+
+@media screen and (max-width: 767px) {
+
+    .our-services-top {
+        flex-direction: column;
+        padding-bottom: 2em;
+        align-items: flex-start;
+    }
+    
+}
+
+p.services-description {
+    max-width: 56ch;
+}
+@media screen and (min-width: 768px) {
+
+    p.services-description {
+        padding-bottom: 1em;
+    }
+
+}
+
+</style>
