@@ -1,0 +1,101 @@
+---
+
+import Card from "../components/Card.astro";
+
+import ServicesButtons from "../components/ServicesButtons.astro";
+import '../styles/global.css';
+
+---
+<section class="our-services">
+
+    <div class="our-services-top">
+
+        <div class="our-services-heading">
+
+            <p class="services_eyebrow">Our Services</p>
+            <h2 class="services_title">One Team. Specialized Services. Consistent Results Nationwide.</h2>
+            <p class="services-description">
+                Your project depends on reliable infrastructure data. Tell us what you need to plan, build, or manage, and we&#39;ll customize the right solution, from locating utilities, scanning concrete, inspecting pipes, capturing existing conditions, or pinpointing leaks. You get the right data at the right time &#45; all housed in SiteMap GIS.
+            </p>
+
+        </div>
+
+        <div class="our-services-buttons">
+            <ServicesButtons />
+        </div>
+
+    </div>
+
+    <div class="our-services-cards">
+        <Card />
+    </div>
+
+</section>
+
+<style>
+
+    body > section {
+        padding-top: 5em;
+    }
+
+@media screen and (max-width: 1200px) {
+
+    body > section {
+        padding-left: 2em;
+        padding-right: 2em;
+        padding-top: 2em;
+    }
+}
+
+    .our-services-top {
+        display: flex;
+        max-width: 1200px;
+        width: 100%;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .our-services-cards {
+        max-width: 1200px;
+        width: 100%;
+        margin-inline: auto;
+
+    }
+
+
+@media screen and (min-width: 768px) {
+
+    .our-services-top {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2em;
+    }
+
+}
+
+@media screen and (max-width: 767px) {
+
+    .our-services-top {
+        flex-direction: column;
+        padding-bottom: 2em;
+        align-items: flex-start;
+    }
+    
+}
+
+p.services-description {
+    max-width: 56ch;
+}
+@media screen and (min-width: 768px) {
+
+    p.services-description {
+        padding-bottom: 1em;
+    }
+
+}
+
+</style>

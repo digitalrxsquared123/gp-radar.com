@@ -1,0 +1,249 @@
+---
+import { Image } from 'astro:assets';
+import buildingImg from '../assets/GPRS-All-Services-Building.webp';
+import '../styles/global.css';
+
+const logos = [
+  { src: "https://www.gp-radar.com/wp-content/uploads/2026/10/logo_Skanska_crop.png?w=640&quality=70", alt: "#services" },
+  { src: "https://www.gp-radar.com/wp-content/uploads/2026/10/logo_Skanska_crop.png?w=640&quality=70", alt: "#services" },
+  { src: "https://www.gp-radar.com/wp-content/uploads/2026/10/logo_Skanska_crop.png?w=640&quality=70", alt: "#services" },
+  { src: "https://www.gp-radar.com/wp-content/uploads/2026/10/logo_Skanska_crop.png?w=640&quality=70", alt: "#services" },
+  { src: "https://www.gp-radar.com/wp-content/uploads/2026/10/logo_Skanska_crop.png?w=640&quality=70", alt: "#services" },
+  { src: "https://www.gp-radar.com/wp-content/uploads/2026/10/logo_Skanska_crop.png?w=640&quality=70", alt: "#services" },
+  { src: "https://www.gp-radar.com/wp-content/uploads/2026/10/logo_Skanska_crop.png?w=640&quality=70", alt: "#services" },
+  { src: "https://www.gp-radar.com/wp-content/uploads/2026/10/logo_Skanska_crop.png?w=640&quality=70", alt: "#services" },
+  { src: "https://www.gp-radar.com/wp-content/uploads/2026/10/logo_Skanska_crop.png?w=640&quality=70", alt: "#services" },
+  { src: "https://www.gp-radar.com/wp-content/uploads/2026/10/logo_Skanska_crop.png?w=640&quality=70", alt: "#services" },
+  { src: "https://www.gp-radar.com/wp-content/uploads/2026/10/logo_Skanska_crop.png?w=640&quality=70", alt: "#services" },
+  { src: "https://www.gp-radar.com/wp-content/uploads/2026/10/logo_Skanska_crop.png?w=640&quality=70", alt: "#services" },
+];
+
+import ServicesButtons from "../components/ServicesButtons.astro";
+
+---
+<section class="hero">
+
+    <div class="hero-inner">
+
+        <div class="hero-body">
+            <p class="hero_eyebrow">Visualizing The Built World<sup>®</sup></p>
+            <h1 class="hero_title">Damage Prevention.<br>
+                As-Built Documentation.<br>One Connected Platform.
+            </h1>
+            <p class="hero-description">
+                GPRS provides nationwide GPR services, utility locating, concrete scanning, CCTV pipe inspection, water leak detection, BOMA measurements, and reality capture services, and delivers field-verified drawings, reports, and 3D models via our interactive software, SiteMap<sup>®</sup>.
+            </p>
+
+        <ServicesButtons />
+        
+        </div>
+
+        <div class="hero-media">
+
+            <Image            
+                src={buildingImg}
+                widths={[320, 640, 1280]}
+                sizes="(min-width: 768px) 528px, calc(100vw - 40px)"
+                alt="GPRS All Services Building"
+                loading="eager"
+            />
+
+            <!-- <img src="https://www.gp-radar.com/wp-content/uploads/2026/11/GPRS-All-Services-Building.png?w=1280&quality=70" alt=""> -->
+
+        </div>
+
+    </div>
+
+<div class="logo-bar">
+        <p class="logo-bar-heading">Trusted by Teams That Design, Build, & Maintain Our Infrastructure</p>
+        
+    <div class="logo-bar-viewport">
+
+        <div class="logo-bar-images">
+            <ul class="logo-bar-images1">
+                {logos.map((logo) =>
+                <li><img src={logo.src} alt=""></li>
+                    )}
+
+            </ul>  
+
+        </div>
+        </div>
+    </div>
+</section>
+
+
+<style>
+    .hero {
+        position: relative;
+        min-height: 400px;  
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(#00000099, #00000099), url('https://www.gp-radar.com/wp-content/uploads/2026/11/SiteMap-BG-2.jpg');
+        background-size: cover;       /* Scales image to fill the container without stretching */
+        background-position: center;  /* Keeps the center of the image visible when cropped */
+        background-repeat: no-repeat; /* Stops the image from tiling */
+        background-size: cover;
+        background-position: center center;
+        z-index: -1;
+        opacity: 1.0;
+    }
+
+    .hero-inner {
+        max-width: 1200px;
+        width: 100%;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hero-body, .hero-media {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+    }
+
+    @media screen and (min-width: 768px) {
+
+    .hero-body, .hero-media {
+        width: 50%;
+        }
+
+    .hero-media img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    }
+
+    @media screen and (max-width: 767px) {
+
+    .hero-media img {
+        height: auto;
+        max-width: 70%;
+        margin: 0 auto;
+    }
+
+    .hero-inner {
+        flex-direction: column;
+    }
+
+    .hero-body, .hero-media {
+        width: 100%;
+    }
+
+    .hero-media {
+        padding-top: 3em;
+    }
+
+    }
+
+    .hero_eyebrow {
+        margin: 0;
+        font-family: Roboto, sans-serif;
+        font-size: .813rem;
+        font-weight: 700;
+        letter-spacing: .025rem;
+        text-transform: uppercase;
+        color: oklch(86.3% .186 113.7);
+        }
+
+    .hero-description {
+        color: #fff;
+    }
+
+    .hero_title {
+        color: #fff;
+    }
+
+
+
+
+    @media screen and (min-width: 768px) {
+        section.hero {
+            padding-top: 5em;
+            padding-bottom: 5em;
+        }
+    }
+
+    ul.logo-bar-images1, ul.logo-bar-images2 {
+        display: flex;
+        width: 100%;
+
+        justify-content: center;
+        align-items: center;
+        list-style: none;
+        margin: 0; 
+        padding: 0; 
+        gap: 3rem; 
+        padding-right: 3rem;
+}
+    ul.logo-bar-images1 li, ul.logo-bar-images2 li {
+        flex-shrink: 0;
+    }
+
+    ul.logo-bar-images1 img, ul.logo-bar-images2 img {
+        max-height: 20px;
+        width: auto;
+        display: block;
+    }
+
+    .logo-bar-viewport {
+        overflow: hidden; 
+        width: 100%;
+        max-width: 1200px; 
+        margin-inline: auto;
+    }
+
+    .logo-bar-images {
+        display: flex; 
+        width: max-content;
+    }
+
+
+@keyframes scroll-away {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.logo-bar-images {
+  animation: scroll-away 25s linear infinite;
+}
+
+@media screen and (max-width: 1200px) {
+
+    body > section {
+        padding-left: 2em;
+        padding-right: 2em;
+        padding-top: 2em;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    
+    body > section {
+        padding-bottom: 2em;
+    }
+
+}
+
+p.logo-bar-heading {
+    color: #fff;
+    text-align: center;
+    font-size: 1.25em;
+    padding-block: 1.5em;
+    margin-top: 0;
+}
+
+</style>

@@ -1,0 +1,131 @@
+---
+import type { GetStaticPaths } from "astro";
+import '../styles/global.css';
+
+import { Image } from 'astro:assets';
+import TopRight from '../assets/TopRight.svg';
+
+const features = [
+  { h3: "Nationwide Field Coverage", p: "SIM-certified Project Managers provide consistent service and standardized field practices across major U.S. markets." },
+  { h3: "Nationwide Field Coverage", p: "SIM-certified Project Managers provide consistent service and standardized field practices across major U.S. markets." },
+  { h3: "Nationwide Field Coverage", p: "SIM-certified Project Managers provide consistent service and standardized field practices across major U.S. markets." },
+  { h3: "Nationwide Field Coverage", p: "SIM-certified Project Managers provide consistent service and standardized field practices across major U.S. markets." },
+]
+
+const {
+  showIcon = true,
+  showText = true,
+} = Astro.props;
+
+---
+
+<section class="feature-card-grid">
+    <ul class="feature-grid">
+
+            {features.map((feature) => 
+                    (
+                        <li 
+                        class:list={[
+                        'feature-card-item',
+                        {
+                            'no-icon': !showIcon,
+                            'no-text': !showText,
+                        },
+        ]}>
+                            <div class="feature-card-item-grid">
+                                <h3 class="feature-title">{feature.h3}</h3>
+                                {showIcon && <TopRight class="feature-icon" />}
+                            </div>
+                            {showText && <p class="feature-text">{feature.p}</p>}
+                        </li>
+            ))}
+
+    </ul>
+    
+</section>
+
+<style>
+
+
+/* Conditional Rule 2: Applied when showText is false */
+.feature-card-item.no-text h3 {
+    color: #fff;
+    font-size: 16px;
+}
+
+.feature-card-item.no-text .feature-icon,
+.feature-card-item.no-text .feature-icon path {
+  color: #ffffff;
+  fill: #ffffff;   /* Use if your SVG uses fill */
+  stroke: #ffffff; /* Use if your SVG is an outline/stroke icon */
+  height: 15px;
+}
+
+.feature-card-item.no-text {
+    border: 1px solid #d3d3d3;
+    padding: 5px;
+    background: yellow;
+    border-radius: 10px;
+}
+
+@media screen and (max-width: 1200px) {
+
+    body > section {
+        padding-left: 2em;
+        padding-right: 2em;
+    }
+    
+}
+
+.feature-card-item-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.feature-card-item-grid img {
+    height: 12px;
+    width: auto;
+}
+
+.feature-card-item {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #d3d3d3;
+}
+
+.feature-title {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+}
+
+.feature-text {
+    font-family: var(--font-body);
+    color: var(--color-text);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2em;
+    max-width: 1200px;
+    width: 100%;
+    list-style: none;
+    padding-left: 0;
+}
+
+@media screen and (max-width: 767px) {
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+.feature-card-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+
+</style>

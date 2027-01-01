@@ -1,0 +1,167 @@
+---
+import { Image } from 'astro:assets';
+import OneConnectedPlatform from '../assets/OneConnectedPlatform.webp';
+import '../styles/global.css';
+
+import FeaturesGrid2 from './FeaturesGrid2.astro';
+
+import ServicesButtons from "../components/ServicesButtons.astro";
+
+---
+<section class="hero">
+
+    <div class="hero-inner">
+
+                <div class="hero-media">
+
+            <Image            
+                src={OneConnectedPlatform}
+                widths={[320, 640, 1280]}
+                sizes="(min-width: 768px) 528px, calc(100vw - 40px)"
+                alt="GPRS All Services Building"
+                loading="eager"
+            />
+
+        </div>
+
+        <div class="hero-body">
+            <p class="hero_eyebrow">The Ultimate Deliverable</p>
+            <h2 class="hero_title">SiteMap: One Connected Platform for Field-Verified Site Data</h2>
+            <p class="hero-description">
+                SiteMap gives teams 24/7 access to and control over the same accurate site data, from the field or the office. It centralizes every GPRS deliverable: utility as-builts, CAD drawings, BIM models, virtual tours, and NASSCO reports, in one secure cloud-based platform.
+            </p>
+
+        <ServicesButtons />
+        
+        </div>
+
+    </div>
+
+    <FeaturesGrid2/>
+
+</section>
+
+
+
+
+
+<style>
+    .hero {
+        position: relative;
+        min-height: 400px;  
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(#00000099, #00000099), url('https://www.gp-radar.com/wp-content/uploads/2026/11/SiteMap-BG-2.jpg');
+        background-size: cover;       /* Scales image to fill the container without stretching */
+        background-position: center;  /* Keeps the center of the image visible when cropped */
+        background-repeat: no-repeat; /* Stops the image from tiling */
+        background-size: cover;
+        background-position: center center;
+        z-index: -1;
+        opacity: 1.0;
+    }
+
+    .hero-inner {
+        max-width: 1200px;
+        width: 100%;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 2em;
+    }
+
+    .hero-body, .hero-media {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+    }
+
+    @media screen and (min-width: 768px) {
+
+    .hero-body, .hero-media {
+        width: 50%;
+        }
+
+    .hero-media img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    }
+
+    @media screen and (max-width: 767px) {
+
+    .hero-media img {
+        height: auto;
+        max-width: 70%;
+        margin: 0 auto;
+    }
+
+    .hero-inner {
+        flex-direction: column;
+    }
+
+    .hero-body, .hero-media {
+        width: 100%;
+    }
+
+    .hero-media {
+        padding-top: 3em;
+    }
+
+    }
+
+    .hero_eyebrow {
+        margin: 0;
+        font-family: Roboto, sans-serif;
+        font-size: .813rem;
+        font-weight: 700;
+        letter-spacing: .025rem;
+        text-transform: uppercase;
+        color: oklch(86.3% .186 113.7);
+        }
+
+    .hero-description {
+        color: #fff;
+    }
+
+    .hero_title {
+        color: #fff;
+    }
+
+
+
+
+    @media screen and (min-width: 768px) {
+        section.hero {
+            padding-top: 5em;
+            padding-bottom: 5em;
+        }
+    }
+
+@media screen and (max-width: 1200px) {
+
+    body > section {
+        padding-left: 2em;
+        padding-right: 2em;
+        padding-top: 2em;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    
+    body > section {
+        padding-bottom: 2em;
+    }
+
+}
+
+
+</style>

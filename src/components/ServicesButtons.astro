@@ -1,0 +1,78 @@
+    ---
+    import '../styles/global.css';
+    ---
+    
+    <div class="services-buttons">
+
+                <a class="btn btn--primary" href="/request-a-quote/">Request A Quote</a>
+                <a class="btn btn--secondary" href="https://www.gp-radar.com/nationwide-directory/"> Nationwide Directory</a>
+
+    </div>
+
+    <style>
+
+    .btn {
+        background: oklch(86.3% .186 113.7);
+        padding: 20px;
+        border-radius: 5px;
+        color: #000;
+        text-decoration: none;
+    }
+
+    .services-buttons {
+
+        display: flex;
+        flex-direction: row;
+        gap: 1em;
+    }
+
+/********Services Buttons**********************/
+
+    .services-buttons {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    }
+
+    .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Primary Button: High-visibility solid fill */
+    .btn--primary {
+    background-color: #d9232e; /* Bold red accent; swap for your brand hex */
+    color: #ffffff;
+    border-color: #d9232e;
+    }
+
+    .btn--primary:hover {
+    background-color: #b51923;
+    border-color: #b51923;
+    transform: translateY(-2px);
+    }
+
+    /* Secondary Button: Clean outline style */
+    .btn--secondary {
+    background-color: transparent;
+    color: #111827;
+    border-color: #111827;
+    }
+
+    .btn--secondary:hover {
+    background-color: #111827;
+    color: #ffffff;
+    transform: translateY(-2px);
+    }
+
+</style>
+

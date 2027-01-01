@@ -1,0 +1,105 @@
+---
+import type { GetStaticPaths } from "astro";
+import '../styles/global.css';
+
+import { Image } from 'astro:assets';
+import TopRight from '../assets/TopRight.svg';
+
+const features = [
+{ h3: "Utlity As-Builts" },
+{ h3: "Utlity As-Builts" },
+{ h3: "Utlity As-Builts" },
+{ h3: "Utlity As-Builts" },
+{ h3: "Utlity As-Builts" },
+{ h3: "Utlity As-Builts" },
+{ h3: "Utlity As-Builts" },
+{ h3: "Utlity As-Builts" },
+]
+---
+
+<section class="feature-card-grid">
+    <ul class="feature-grid">
+
+            {features.map((feature) => 
+                    (
+                        <li>
+                            <div class="feature-card-item-grid">
+                                <h3 class="feature-title">{feature.h3}</h3>
+                                <TopRight class="feature-icon" />
+                            </div>
+                        </li>
+            ))}
+
+    </ul>
+    
+</section>
+
+<style>
+
+.feature-icon, .feature-icon path {
+  color: #ffffff;
+  fill: #ffffff;   /* Use if your SVG uses fill */
+  stroke: #ffffff; /* Use if your SVG is an outline/stroke icon */
+  height: 15px;
+}
+
+.feature-card-item-grid {
+    border: 1px solid #d3d3d3;
+    padding: 0.5rem 1rem;
+    background: #4A4A4A;
+    border-radius: 10px;
+}
+
+@media screen and (max-width: 1200px) {
+
+    body > section {
+        padding-left: 2em;
+        padding-right: 2em;
+    }
+    
+}
+
+.feature-card-item-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.feature-title {
+    color: #ffffff;
+    font-family: var(--font-heading);
+    margin: 0;
+}
+
+.feature-text {
+    font-family: var(--font-body);
+    color: #ffffff;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2em;
+    max-width: 1200px;
+    width: 100%;
+    list-style: none;
+    padding-left: 0;
+}
+
+@media screen and (max-width: 767px) {
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+.feature-card-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+
+</style>

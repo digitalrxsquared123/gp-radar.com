@@ -1,0 +1,33 @@
+:root {
+  /* Brand Colors */
+  --color-primary: #d9232e;
+  --color-primary-hover: #b51923;
+  --color-secondary: #1e3a8a;
+  --color-secondary-hover: #1d4ed8;
+
+  /* Neutral & Surface Colors */
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-text: #111827;
+  --color-text-muted: #4b5563;
+  --color-border: #e5e7eb;
+
+  /* Fonts */
+  --font-heading: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Optional: Set site-wide defaults */
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  margin: 0;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+

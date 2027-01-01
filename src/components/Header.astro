@@ -1,0 +1,193 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.svg'; // Update path to your logo file
+
+const navLinks = [
+  { label: 'Services', href: '/services/' },
+  { label: 'SiteMap', href: '/sitemap/' },
+  { label: 'Industries', href: '/industries/' },
+  { label: 'Resources', href: '/resources/' },
+  { label: 'About Us', href: '/about/' },
+];
+---
+
+<header class="site-header">
+  <div class="header-container">
+    <!-- Logo -->
+    <a href="/" class="header-logo" aria-label="Home">
+      <Image src={logo} alt="Company Logo" width={140} height={40} />
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      class="menu-toggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+    >
+      <span class="hamburger"></span>
+    </button>
+
+    <!-- Navigation & CTA Button -->
+    <div class="header-actions" id="primary-nav">
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list">
+          {navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="nav-link">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <a href="/request-a-quote/" class="btn btn--primary">Request A Quote</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const actions = document.querySelector('.header-actions');
+
+  toggle?.addEventListener('click', () => {
+    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isExpanded));
+    actions?.classList.toggle('is-open');
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-bg, #ffffff);
+    border-bottom: 1px solid var(--color-border, #e5e7eb);
+  }
+
+  .header-container {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .header-logo img {
+    height: 40px;
+    width: auto;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    font-family: var(--font-heading, sans-serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text, #111827);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-primary, #d9232e);
+  }
+
+  .btn--primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background-color: var(--color-primary, #d9232e);
+    color: #ffffff;
+    font-family: var(--font-heading, sans-serif);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn--primary:hover {
+    background-color: var(--color-primary-hover, #b51923);
+    transform: translateY(-1px);
+  }
+
+  /* Mobile Hamburger Button (Hidden on Desktop) */
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+
+  .hamburger,
+  .hamburger::before,
+  .hamburger::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-text, #111827);
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+
+  .hamburger::before,
+  .hamburger::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .hamburger::before { top: -7px; }
+  .hamburger::after { top: 7px; }
+
+  /* Mobile Breakpoint */
+  @media (max-width: 860px) {
+    .menu-toggle {
+      display: block;
+    }
+
+    .header-actions {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1.5rem;
+      background-color: var(--color-bg, #ffffff);
+      border-bottom: 1px solid var(--color-border, #e5e7eb);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    }
+
+    .header-actions.is-open {
+      display: flex;
+    }
+
+    .nav-list {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      width: 100%;
+    }
+  }
+</style>
