@@ -3,6 +3,7 @@
 import Card from "../components/Card.astro";
 
 import '../styles/global.css';
+import data1 from '../data/data1.json';
 
 ---
 <section class="our-services">
@@ -25,7 +26,10 @@ import '../styles/global.css';
 
     <div class="our-services-cards">
         <Card showButton={false}
-        ThreeColumnGrid = {false} FourColumnGrid = {true}        
+        ThreeColumnGrid = {false} 
+        FourColumnGrid = {true} 
+        data = {data1}  
+        Industries = {true}  
         />
     </div>
 

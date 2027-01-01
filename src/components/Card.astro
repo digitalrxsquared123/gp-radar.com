@@ -4,13 +4,29 @@ import type { ImageMetadata } from 'astro';
 import Data from "../data/data.json";
 import '../styles/global.css';
 
+interface Props {
+  eyebrow?: boolean;
+  data?: typeof Data;
+  showButton?: boolean;
+  ThreeColumnGrid?: boolean;
+  FourColumnGrid?: boolean;
+  Industries?: boolean;
+  Description?: boolean;
+}
+
 const {
-  showButton = true, ThreeColumnGrid = true, FourColumnGrid = false,
+  eyebrow = false,
+  data = Data,
+  showButton = true,
+  ThreeColumnGrid = true,
+  FourColumnGrid = false,
+  Industries = false,
+  Description = true,
 } = Astro.props;
 
 
 // Load all webp images from src/assets/
-const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/our-services-img/*.webp');
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/our-services-img/*.*');
 ---
 
   <div class="content"     class:list={[
@@ -19,15 +35,17 @@ const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/our-ser
                             'grid-3': ThreeColumnGrid && !FourColumnGrid,
                             'grid-4': FourColumnGrid && !ThreeColumnGrid,
                             'grid-1': !ThreeColumnGrid && !FourColumnGrid,
+                            'small': Industries,
                         },
         ]}>
-    {Data.map((card) => 
+    {data.map((card) => 
     <article  
     
     class="card">
+        {eyebrow && <p>{card.eyebrowtext}</p>}
         <Image src={images[card.img_src]()} alt={card.img_alt} />
         <h4>{card.title}</h4>
-        <p>{card.description}</p>
+        {Description && <p>{card.description}</p>}
         {showButton && <a href={card.link}>{card.cta}</a>}
     </article>
   
@@ -84,6 +102,11 @@ const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/our-ser
 
         img {
           width: 100%;
+          height: auto;
+        }
+
+        .content.small img {
+          width: 32px;
           height: auto;
         }
 

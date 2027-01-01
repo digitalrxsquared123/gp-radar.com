@@ -1,0 +1,104 @@
+---
+
+import Card from "../components/Card.astro";
+
+import '../styles/global.css';
+import data1 from '../data/data1.json';
+
+---
+<section class="our-services">
+
+    <div class="our-services-top">
+
+        <div class="our-services-heading">
+
+            <p class="services_eyebrow">FEATURED PROJECTS</p>
+            <h2 class="services_title">See How GPRS Solves Real Project Challenges</h2>
+            <p class="services-description">
+                Explore real-world examples of how GPRS helps keep construction projects on time, on budget, and safe, with field-verified drawings, reports, and 3D models via SiteMap.
+            </p>
+
+        </div>
+
+
+
+    </div>
+
+    <div class="our-services-cards">
+        <Card showButton={false}
+        ThreeColumnGrid = {false} 
+        FourColumnGrid = {true} 
+        data = {data1}  
+        Industries = {true}  
+        />
+    </div>
+
+</section>
+
+<style>
+
+    body > section {
+        padding-top: 5em;
+    }
+
+@media screen and (max-width: 1200px) {
+
+    body > section {
+        padding-left: 2em;
+        padding-right: 2em;
+        padding-top: 2em;
+    }
+}
+
+    .our-services-top {
+        display: flex;
+        max-width: 1200px;
+        width: 100%;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .our-services-cards {
+        max-width: 1200px;
+        width: 100%;
+        margin-inline: auto;
+
+    }
+
+
+@media screen and (min-width: 768px) {
+
+    .our-services-top {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2em;
+    }
+
+}
+
+@media screen and (max-width: 767px) {
+
+    .our-services-top {
+        flex-direction: column;
+        padding-bottom: 2em;
+        align-items: flex-start;
+    }
+    
+}
+
+p.services-description {
+    max-width: 56ch;
+}
+@media screen and (min-width: 768px) {
+
+    p.services-description {
+        padding-bottom: 1em;
+    }
+
+}
+
+</style>
