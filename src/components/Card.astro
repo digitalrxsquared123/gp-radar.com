@@ -17,7 +17,8 @@ const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/our-ser
                         'feature-card-item',
                         {
                             'grid-3': ThreeColumnGrid && !FourColumnGrid,
-                            'grid-4': FourColumnGrid,
+                            'grid-4': FourColumnGrid && !ThreeColumnGrid,
+                            'grid-1': !ThreeColumnGrid && !FourColumnGrid,
                         },
         ]}>
     {Data.map((card) => 
@@ -71,7 +72,11 @@ const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/our-ser
 
         @media screen and (max-width: 767px) {
 
-          .content {
+          .content.grid-4 {
+          grid-template-columns: 1fr;
+        }
+
+        .content.grid-3 {
           grid-template-columns: 1fr;
         }
 
