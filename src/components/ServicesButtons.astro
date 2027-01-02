@@ -1,8 +1,25 @@
     ---
     import '../styles/global.css';
+
+    interface Props {
+        ButtonBlack?: boolean;
+        ButtonWhite?: boolean;
+        }
+
+const {
+  ButtonBlack = true,
+  ButtonWhite = false,
+} = Astro.props;
     ---
     
-    <div class="services-buttons">
+    <div 
+    class:list={[
+                        'services-buttons',
+                        {
+                            'black': ButtonBlack && !ButtonWhite,
+                            'white': ButtonWhite,
+        }]}   
+    >
 
                 <a class="btn btn--primary" href="/request-a-quote/">Request A Quote</a>
                 <a class="btn btn--secondary" href="https://www.gp-radar.com/nationwide-directory/"> Nationwide Directory</a>
@@ -62,15 +79,28 @@
     }
 
     /* Secondary Button: Clean outline style */
-    .btn--secondary {
+    .services-buttons.black > .btn.btn--secondary {
+    background-color: #fff;
+    color: #111827;
+    border-color: #111827;
+    }
+
+    .services-buttons.black > .btn.btn--secondary:hover {
+    background-color: yellow;
+    color: #000;
+    transform: translateY(-2px);
+    }
+
+    /* Secondary Button: Clean outline style */
+    .services-buttons.white > .btn.btn--secondary {
     background-color: transparent;
     color: #111827;
     border-color: #111827;
     }
 
-    .btn--secondary:hover {
-    background-color: #111827;
-    color: #ffffff;
+    .services-buttons.white > .btn.btn--secondary:hover {
+    background-color: orange;
+    color: #000;
     transform: translateY(-2px);
     }
 
